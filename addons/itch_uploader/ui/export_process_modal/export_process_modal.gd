@@ -33,7 +33,7 @@ func _ready():
 	
 	for preset in export_presets:
 		var process_entry := PROCESS_ENTRY_RES.instantiate()
-		process_entry.label = preset.name
+		process_entry.label = "{name} ({platform} {architecture})".format(preset)
 		process_entry.connect("log_requested", self._on_log_requested.bind(preset))
 		_process_entries[preset] = process_entry
 		_process_entry_container.add_child(process_entry)

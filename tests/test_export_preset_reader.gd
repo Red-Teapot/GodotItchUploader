@@ -13,26 +13,26 @@ func test() -> Error:
 		ExportPreset.new(
 			"Web",
 			"Web",
+			"universal",
 			current_dir.path_join("/.export/web/index.html"),
-			"web",
 		),
 		ExportPreset.new(
 			"Windows Desktop",
 			"Windows Desktop",
+			"x86_64",
 			current_dir.path_join("/.export/windows/dummy.exe"),
-			"windows",
 		),
 		ExportPreset.new(
 			"Linux",
 			"Linux",
+			"x86_64",
 			current_dir.path_join("/.export/linux/dummy.x86_64"),
-			"linux",
 		),
 		ExportPreset.new(
 			"macOS",
 			"macOS",
+			"universal",
 			current_dir.path_join("/.export/macos/dummy.app"),
-			"macos",
 		),
 	]
 

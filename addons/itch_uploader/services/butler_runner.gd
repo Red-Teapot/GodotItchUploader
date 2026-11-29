@@ -4,6 +4,12 @@ class_name ButlerRunner
 
 const BUTLER_SETTINGS_FILE := "addons/itch_uploader/butler.cfg"
 const DEFAULT_BUTLER_PATH := "butler"
+const ITCH_CHANNELS := {
+	"Web": "web",
+	"Windows Desktop": "windows",
+	"macOS": "macos",
+	"Linux": "linux",
+}
 
 var _butler_settings := ConfigFile.new()
 
@@ -13,13 +19,18 @@ func push_build(preset: ExportPreset, page_info: ItchPageInfo, out_log: Array[St
 		butler_path = DEFAULT_BUTLER_PATH
 	out_log.append("Butler path: " + butler_path)
 	
+	if preset.platform not in ITCH_CHANNELS:
+		out_log.append("Unknown export preset platform: " + preset.to_string())
+		return FAILED
+	
 	var butler_args := [
 		"push",
 		preset.path.get_base_dir(),
-		"{0}/{1}:{2}".format([
+		"{0}/{1}:{2}-{3}".format([
 			page_info.user,
 			page_info.project,
-			preset.channel,
+			ITCH_CHANNELS[preset.platform],
+			preset.architecture,
 		]),
 	]
 	out_log.append("Butler args: " + str(butler_args))

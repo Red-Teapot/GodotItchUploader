@@ -34,8 +34,8 @@ func test() -> Error:
 	var export_preset := ExportPreset.new(
 		"Linux",
 		"Linux",
+		"x86_64",
 		".export/linux/dummy.x86_64",
-		"linux",
 	)
 
 	var export_log: Array[String] = []

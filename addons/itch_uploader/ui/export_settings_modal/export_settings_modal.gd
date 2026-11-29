@@ -23,7 +23,7 @@ func _ready():
 
 	for preset in export_presets:
 		var checkbox := CheckBox.new()
-		checkbox.text = preset.name
+		checkbox.text = "{name} ({platform} {architecture})".format(preset)
 		checkbox.button_pressed = true
 		_export_preset_checkboxes[preset] = checkbox
 		_export_preset_container.add_child(checkbox)

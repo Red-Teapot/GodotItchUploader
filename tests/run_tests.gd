@@ -24,26 +24,26 @@ func _init() -> void:
 
 		var test_script: GDScript = load(test)
 		var test_instance: Object = test_script.new()
-		
+
 		var test_result: Error = test_instance.test()
 		test_results[test] = test_result
-		
+
 		if test_result == OK:
 			print("Passed test " + test)
 		else:
 			push_error("Test " + test + " FAILED")
-		
+
 		test_instance.free()
 
 	print("\nTEST SUMMARY:")
-	
+
 	var has_failures := false
 	for test in test_results:
 		var result := test_results[test]
 		if result != OK:
 			has_failures = true
 		print(test + " - " + error_string(result))
-	
+
 	if has_failures:
 		quit(1)
 	else:
@@ -62,7 +62,7 @@ func _swap_export_presets() -> Error:
 
 	var remove_result := dir_access.remove(dest_path)
 	if remove_result != OK:
-		push_error("Could not remove" + dest_path)
+		push_error("Could not remove " + dest_path)
 		return remove_result
 	var copy_result := dir_access.copy(source_path, dest_path)
 	if copy_result != OK:

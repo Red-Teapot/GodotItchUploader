@@ -2,14 +2,6 @@
 extends RefCounted
 class_name ExportPresetReader
 
-# Godot platform to Itch channel map
-const ITCH_CHANNELS := {
-	"Web": "web",
-	"Windows Desktop": "windows",
-	"macOS": "macos",
-	"Linux": "linux",
-}
-
 var _dir_access := DirAccess.open('.')
 
 func read_export_presets() -> Array[ExportPreset]:
@@ -41,21 +33,19 @@ func _parse_export_presets_pre_4_7(export_presets: ConfigFile) -> Array[ExportPr
 		if section.ends_with(".options"):
 			continue
 		
-		var is_runnable = export_presets.get_value(section, "runnable", false)
-		if not is_runnable:
-			continue
-		
 		var platform = export_presets.get_value(section, "platform")
-		if not platform or platform not in ITCH_CHANNELS:
+		if not platform:
 			continue
+			
+		var architecture = export_presets.get_value(section + ".options", "binary_format/architecture", "universal")
 		
 		var export_path = project_dir.path_join(export_presets.get_value(section, "export_path"))
 		
 		presets.append(ExportPreset.new(
 			export_presets.get_value(section, "name"),
 			platform,
+			architecture,
 			export_path,
-			ITCH_CHANNELS[platform],
 		))
 	
 	return presets
@@ -66,19 +56,6 @@ func _parse_export_presets_post_4_7(export_presets: ConfigFile) -> Array[ExportP
 	var sections := export_presets.get_sections()
 	
 	var presets: Array[ExportPreset] = []
-	var runnable_presets: Dictionary[String, String] = {}
-	
-	for section in sections:
-		if section != "runnable_presets":
-			continue
-		
-		var platforms := export_presets.get_section_keys(section)
-		for platform in platforms:
-			var preset_name := export_presets.get_value(section, platform)
-			if not preset_name or not preset_name is String:
-				continue
-			
-			runnable_presets[preset_name] = platform
 	
 	for section in sections:
 		if not section.begins_with("preset."):
@@ -87,20 +64,20 @@ func _parse_export_presets_post_4_7(export_presets: ConfigFile) -> Array[ExportP
 			continue
 		
 		var preset_name = export_presets.get_value(section, "name")
-		if not preset_name in runnable_presets:
-			continue
 		
 		var platform = export_presets.get_value(section, "platform")
-		if not platform or platform not in ITCH_CHANNELS:
+		if not platform:
 			continue
+			
+		var architecture = export_presets.get_value(section + ".options", "binary_format/architecture", "universal")
 		
 		var export_path = project_dir.path_join(export_presets.get_value(section, "export_path"))
 		
 		presets.append(ExportPreset.new(
 			preset_name,
 			platform,
+			architecture,
 			export_path,
-			ITCH_CHANNELS[platform],
 		))
 	
 	return presets
