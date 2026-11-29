@@ -29,6 +29,12 @@ func test() -> Error:
 			current_dir.path_join("/.export/linux/dummy.x86_64"),
 		),
 		ExportPreset.new(
+			"Linux Non-Runnable",
+			"Linux",
+			"x86_64",
+			current_dir.path_join("/.export/linux/dummy.x86_64"),
+		),
+		ExportPreset.new(
 			"macOS",
 			"macOS",
 			"universal",
