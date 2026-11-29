@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/Red-Teapot/GodotItchUploader/actions/workflows/test.yml/badge.svg)](https://github.com/Red-Teapot/GodotItchUploader/actions/workflows/test.yml)
 
-**Supported Godot versions:** 4.4 - 4.7 (inclusive)
+**Supported Godot versions:** 4.4 - 4.8 (inclusive)
 
 This addon allows automatically exporting and uploading your project to [Itch.io](https://itch.io/) using [Butler](https://itch.io/docs/butler/). This is mainly intended to save time and prevent publishing mistakes during game jams, but the addon can be used outside of jams too.
 
