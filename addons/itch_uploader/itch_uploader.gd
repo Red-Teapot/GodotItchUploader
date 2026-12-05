@@ -29,9 +29,12 @@ static func get_setting_name(field: String) -> String:
 	return "{0}/{1}".format([SETTINGS_TAB_NAME, field])
 
 func _open_export_settings_modal():
+	var export_presets := _export_preset_reader.read_export_presets()
+	ButlerRunner.add_default_channels(export_presets)
+	
 	_export_settings_modal = EXPORT_SETTINGS_MODAL_RES.instantiate()
 	_export_settings_modal.theme = EditorInterface.get_editor_theme()
-	_export_settings_modal.export_presets = _export_preset_reader.read_export_presets()
+	_export_settings_modal.export_presets = export_presets
 	_export_settings_modal.butler_runner = _butler_runner
 	_export_settings_modal.connect("export_accepted", self._start_export)
 	EditorInterface.popup_dialog_centered(_export_settings_modal)

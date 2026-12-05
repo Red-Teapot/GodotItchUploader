@@ -23,14 +23,17 @@ func push_build(preset: ExportPreset, page_info: ItchPageInfo, out_log: Array[St
 		out_log.append("Unknown export preset platform: " + preset.to_string())
 		return FAILED
 	
+	if not preset.channel:
+		out_log.append("Export preset doesn't have a channel: " + preset.to_string())
+		return FAILED
+	
 	var butler_args := [
 		"push",
 		preset.path.get_base_dir(),
-		"{0}/{1}:{2}-{3}".format([
+		"{0}/{1}:{2}".format([
 			page_info.user,
 			page_info.project,
-			ITCH_CHANNELS[preset.platform],
-			preset.architecture,
+			preset.channel,
 		]),
 	]
 	out_log.append("Butler args: " + str(butler_args))
@@ -80,3 +83,13 @@ func save_butler_executable(path: String):
 	_butler_settings.clear()
 	_butler_settings.set_value("butler", "path", path)
 	_butler_settings.save(BUTLER_SETTINGS_FILE)
+
+static func add_default_channels(export_presets: Array[ExportPreset]):
+	for preset in export_presets:
+		if preset.channel != null:
+			continue
+			
+		preset.channel = "{0}-{1}".format([
+			ITCH_CHANNELS[preset.platform],
+			preset.architecture,
+		])

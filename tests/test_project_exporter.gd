@@ -36,6 +36,7 @@ func test() -> Error:
 		"Linux",
 		"x86_64",
 		".export/linux/dummy.x86_64",
+		"linux-x86_64",
 	)
 
 	var export_log: Array[String] = []
@@ -60,7 +61,7 @@ func test() -> Error:
 
 	print("Mock Butler log:\n" + mock_butler_log_contents)
 
-	if not mock_butler_log_contents.contains("SUCCESS: Push called, source=.export/linux, target=redteapot/test:linux"):
+	if not mock_butler_log_contents.contains("SUCCESS: Push called, source=.export/linux, target=redteapot/test:linux-x86_64"):
 		push_error("Mock Butler log does not contain the SUCCESS line")
 		return FAILED
 

@@ -8,11 +8,11 @@
 oversampling_override = 1.0
 title = "Export and Upload Project to Itch"
 initial_position = 2
-size = Vector2i(600, 350)
+size = Vector2i(600, 400)
 wrap_controls = true
 transient = true
 exclusive = true
-min_size = Vector2i(600, 350)
+min_size = Vector2i(600, 400)
 script = ExtResource("1_fv8v2")
 
 [node name="BackgroundPanel" type="Panel" parent="." unique_id=1120154820]
@@ -32,6 +32,7 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 2
+grow_vertical = 2
 
 [node name="GridContainer" type="GridContainer" parent="BackgroundPanel/VBoxContainer" unique_id=1231350413]
 layout_mode = 2
@@ -77,7 +78,27 @@ custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.8666667, 0.39607844, 1)
-text = "Some export folders are located inside other export folders. This can lead to unwanted files being uploaded to Itch.io. Please check your export settings."
+text = "One or more export folders are located inside another preset's export folder. This may cause unintended files to be included in your Itch.io uploads. Please review your export presets."
+autowrap_mode = 2
+
+[node name="ChannelNameWarningContainer" type="HBoxContainer" parent="BackgroundPanel/VBoxContainer" unique_id=612147190]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CanceledStatusIcon" type="TextureRect" parent="BackgroundPanel/VBoxContainer/ChannelNameWarningContainer" unique_id=603781264]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+tooltip_text = "Canceled"
+texture = ExtResource("3_k4y2o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="BackgroundPanel/VBoxContainer/ChannelNameWarningContainer" unique_id=1944253414]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.8666667, 0.39607844, 1)
+text = "Uploading multiple presets to the same channel will cause later uploads to overwrite earlier ones. Please disable any presets you don't want to upload."
 autowrap_mode = 2
 
 [node name="ButtonsContainer" type="HBoxContainer" parent="BackgroundPanel/VBoxContainer" unique_id=1276897524]
@@ -87,7 +108,7 @@ alignment = 1
 [node name="UploadButton" type="Button" parent="BackgroundPanel/VBoxContainer/ButtonsContainer" unique_id=1522060358]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Export and Upload"
+text = "Export & Upload"
 
 [node name="CancelButton" type="Button" parent="BackgroundPanel/VBoxContainer/ButtonsContainer" unique_id=1026048642]
 layout_mode = 2

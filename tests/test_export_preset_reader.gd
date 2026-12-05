@@ -51,7 +51,7 @@ func test() -> Error:
 	for read_preset in read_presets:
 		var found := false
 		for expected_preset in expected_presets:
-			if read_preset.equals(expected_preset):
+			if read_preset.key() == expected_preset.key():
 				found = true
 		if not found:
 			push_error("Could not find export preset in expected list: " + str(read_preset))

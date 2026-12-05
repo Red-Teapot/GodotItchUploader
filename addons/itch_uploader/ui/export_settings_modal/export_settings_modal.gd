@@ -12,8 +12,9 @@ var butler_runner: ButlerRunner
 @onready var _export_preset_container := %"ExportPresetsContainer"
 @onready var _no_presets_dialog := %"NoPresetsDialog"
 @onready var _export_preset_warning := %"ExportPathWarningContainer"
+@onready var _channel_name_warning := %"ChannelNameWarningContainer"
 
-var _export_preset_checkboxes: Dictionary[ExportPreset, CheckBox] = {}
+var _export_preset_checkboxes: Dictionary[Variant, CheckBox] = {}
 
 func _ready():
 	if is_part_of_edited_scene():
@@ -23,19 +24,13 @@ func _ready():
 
 	for preset in export_presets:
 		var checkbox := CheckBox.new()
-		checkbox.text = "{name} ({platform} {architecture})".format(preset)
+		checkbox.text = "{name} ({channel})".format(preset)
 		checkbox.button_pressed = true
-		_export_preset_checkboxes[preset] = checkbox
+		checkbox.toggled.connect(_on_preset_checkbox_changed)
+		_export_preset_checkboxes[preset.key()] = checkbox
 		_export_preset_container.add_child(checkbox)
 	
-	_export_preset_warning.visible = false
-	for index_1 in range(len(export_presets)):
-		for index_2 in range(index_1 + 1, len(export_presets)):
-			var export_dir_1 := export_presets[index_1].path.get_base_dir()
-			var export_dir_2 := export_presets[index_2].path.get_base_dir()
-			
-			if export_dir_1.begins_with(export_dir_2) or export_dir_2.begins_with(export_dir_1):
-				_export_preset_warning.visible = true
+	_check_export_preset_conflicts()
 
 func _on_close_requested():
 	queue_free()
@@ -51,10 +46,10 @@ func _on_upload_button_pressed():
 
 	var selected_export_presets: Array[ExportPreset] = []
 	for preset in export_presets:
-		if preset not in _export_preset_checkboxes:
+		if preset.key() not in _export_preset_checkboxes:
 			continue
 
-		var checkbox := _export_preset_checkboxes[preset]
+		var checkbox := _export_preset_checkboxes[preset.key()]
 		if not checkbox.button_pressed:
 			continue
 
@@ -67,3 +62,37 @@ func _on_upload_button_pressed():
 	hide()
 	emit_signal("export_accepted", selected_export_presets)
 	queue_free()
+
+func _on_preset_checkbox_changed(_toggled_on: bool):
+	_check_export_preset_conflicts()
+
+func _check_export_preset_conflicts():
+	_export_preset_warning.visible = false
+	_channel_name_warning.visible = false
+	
+	for index_1 in range(len(export_presets)):
+		var export_preset_1 := export_presets[index_1]
+		if export_preset_1.key() not in _export_preset_checkboxes:
+			continue
+		var checkbox_1 := _export_preset_checkboxes[export_preset_1.key()]
+		var export_dir_1 := export_preset_1.path.get_base_dir() + "/"
+		
+		if not checkbox_1.button_pressed:
+			continue
+		
+		for index_2 in range(index_1 + 1, len(export_presets)):
+			var export_preset_2 := export_presets[index_2]
+			if export_preset_2.key() not in _export_preset_checkboxes:
+				continue
+			var checkbox_2 := _export_preset_checkboxes[export_preset_2.key()]
+			var export_dir_2 := export_preset_2.path.get_base_dir() + "/"
+			
+			if not checkbox_2.button_pressed:
+				continue
+			
+			if export_preset_1.channel == export_preset_2.channel:
+				_channel_name_warning.visible = true
+			
+			if export_dir_1.begins_with(export_dir_2) or export_dir_2.begins_with(export_dir_1):
+				prints(export_dir_1, export_dir_2)
+				_export_preset_warning.visible = true
