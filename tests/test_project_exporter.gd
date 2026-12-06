@@ -17,9 +17,10 @@ func test() -> Error:
 			push_error("Could not remove mock Butler log: " + error_string(remove_error))
 			return FAILED
 
+	var local_settings_storage := LocalSettingsStorage.new()
 	var itch_page_url_storage := ItchPageUrlStorage.new()
 	var godot_runner := GodotRunner.new()
-	var butler_runner := ButlerRunner.new()
+	var butler_runner := ButlerRunner.new(local_settings_storage)
 	var project_exporter := ProjectExporter.new(itch_page_url_storage, butler_runner, godot_runner)
 
 	var mock_butler_exe: String
@@ -29,7 +30,7 @@ func test() -> Error:
 		mock_butler_exe = dir_access.get_current_dir().path_join(MOCK_DIR).path_join("butler")
 
 	print("Setting Butler executable to " + mock_butler_exe)
-	butler_runner.save_butler_executable(mock_butler_exe)
+	local_settings_storage.save_butler_executable(mock_butler_exe)
 
 	var export_preset := ExportPreset.new(
 		"Linux",
